@@ -3,142 +3,221 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RDV Coiffure – App pour ta cousine</title>
+  <title>Salon de beauté Coco</title>
   <style>
-    :root { --bg:#0b0f19; --card:#121829; --muted:#8ea0b6; --text:#e8f0fe; --accent:#5eead4; --danger:#fca5a5; }
+    :root{
+      --bg:#120313;
+      --card:#1f0a1f;
+      --muted:#f6c3de;
+      --text:#fff5fb;
+      --accent:#ec4899; /* rose */
+      --accent-2:#f472b6;
+      --danger:#fca5a5;
+      --line:rgba(255,255,255,.08);
+    }
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;background:linear-gradient(120deg,#0b0f19,#0c1424 60%);color:var(--text)}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+      background:linear-gradient(120deg,#120313,#3a0a3a 60%);
+      color:var(--text)
+    }
     .wrap{max-width:1100px;margin:32px auto;padding:0 16px}
     h1{font-size:28px;margin:0 0 16px}
     p{color:var(--muted)}
     .grid{display:grid;gap:16px}
     @media(min-width:850px){.grid{grid-template-columns:1.2fr 2fr}}
-    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-    .card h2{margin:0 0 12px;font-size:18px;color:#dbeafe}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .card h2{margin:0 0 12px;font-size:18px;color:#ffd1e9}
     .card .inner{padding:16px}
     label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-    input,textarea,select{width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.1);background:#0f172a;color:var(--text);border-radius:10px;outline:none}
-    input:focus{border-color:var(--accent)}
+    input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);background:#220d22;color:var(--text);border-radius:10px;outline:none}
+    input:focus,select:focus{border-color:var(--accent)}
     .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-    button{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#111827;color:var(--text);cursor:pointer}
-    button.primary{background:linear-gradient(135deg,#22d3ee,#34d399);color:#052018;font-weight:700}
+    button{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#2a0f2a;color:var(--text);cursor:pointer}
+    button.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a0a1f;font-weight:700}
     button.outline{background:transparent}
     button.danger{background:#7f1d1d;border-color:#ef4444}
     table{width:100%;border-collapse:separate;border-spacing:0 8px}
-    thead th{font-size:12px;color:#a5b4fc;text-align:left;padding:8px 10px}
-    tbody td{background:#0f172a;padding:10px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+    thead th{font-size:12px;color:#ffd1e9;text-align:left;padding:8px 10px}
+    tbody td{background:#220d22;padding:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     tbody tr{border-radius:12px}
-    tbody tr td:first-child{border-left:1px solid rgba(255,255,255,.06);border-top-left-radius:12px;border-bottom-left-radius:12px}
-    tbody tr td:last-child{border-right:1px solid rgba(255,255,255,.06);border-top-right-radius:12px;border-bottom-right-radius:12px}
-    .badge{font-size:12px;padding:4px 8px;border-radius:999px;background:#0b3b37;color:var(--accent);border:1px solid #134e4a}
+    tbody tr td:first-child{border-left:1px solid var(--line);border-top-left-radius:12px;border-bottom-left-radius:12px}
+    tbody tr td:last-child{border-right:1px solid var(--line);border-top-right-radius:12px;border-bottom-right-radius:12px}
+    .badge{font-size:12px;padding:4px 8px;border-radius:999px;background:#3a0a3a;color:#ffe3f1;border:1px solid #4a0f4a}
     .muted{color:var(--muted)}
     .total{font-weight:700}
     .toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
     .toolbar .left, .toolbar .right{display:flex;gap:8px;align-items:center}
+
+    /* Écran de connexion */
+    .login-wrap{
+      min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px
+    }
+    .login-card{
+      width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);
+      border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)
+    }
+    .login-title{margin:0 0 6px}
+    .center{display:flex;gap:10px;align-items:center;justify-content:space-between}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>💇‍♀️ RDV Coiffure — App pour ta cousine</h1>
-    <p>Spécial coiffeuse à domicile : ajoute des rendez‑vous, suis les gains, exporte en CSV. Les données restent <strong>dans le navigateur (localStorage)</strong> — parfait pour commencer sans serveur.</p>
 
-    <div class="grid">
-      <div class="card">
-        <div class="inner">
-          <h2>➕ Nouveau / Modifier un RDV</h2>
-          <div class="row">
-            <div>
-              <label>Date & heure</label>
-              <input id="dt" type="datetime-local" />
-            </div>
-            <div>
-              <label>Montant (DA)</label>
-              <input id="amount" type="number" min="0" step="100" placeholder="0" />
-            </div>
-          </div>
-          <div class="row" style="margin-top:10px">
-            <div>
-              <label>Nom & Prénom</label>
-              <input id="name" type="text" placeholder="Ex: Samah K." />
-            </div>
-            <div>
-              <label>Adresse</label>
-              <input id="address" type="text" placeholder="Ex: Tizi, Lot 12" />
-            </div>
-          </div>
-          <div class="row" style="margin-top:10px">
-            <div>
-              <label>Service</label>
-              <select id="service">
-                <option>Brushing</option>
-                <option>Coupe</option>
-                <option>Coloration</option>
-                <option>Soin</option>
-                <option>Autre</option>
-              </select>
-            </div>
-            <div>
-              <label>Durée (min)</label>
-              <input id="duration" type="number" min="10" step="5" placeholder="30" />
-            </div>
-          </div>
-          <div class="btns">
-            <button class="primary" id="saveBtn">Enregistrer</button>
-            <button class="outline" id="resetBtn">Vider le formulaire</button>
-            <button class="danger" id="clearAllBtn">Tout effacer (projet)</button>
-          </div>
-          <input type="hidden" id="editId" />
+  <!-- LOGIN -->
+  <div id="login" class="login-wrap" style="display:none">
+    <div class="login-card">
+      <h2 class="login-title">🔐 Connexion – Salon de beauté Coco</h2>
+      <p class="muted" style="margin-top:0">Entrez vos identifiants pour accéder à l’application.</p>
+      <label>Utilisateur</label>
+      <input id="lg-user" type="text" placeholder="coco1234" autocomplete="username" />
+      <div style="height:8px"></div>
+      <label>Mot de passe</label>
+      <input id="lg-pass" type="password" placeholder="1234" autocomplete="current-password" />
+      <div class="btns" style="margin-top:14px">
+        <button class="primary" id="loginBtn">Se connecter</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:10px">Astuce : pour un vrai compte sécurisé, prévoir un backend/Netlify Identity.</p>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" style="display:none">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:10px">
+        <h1 style="margin:0">💗 Salon de beauté Coco — Gestion RDV</h1>
+        <div class="btns" style="margin:0">
+          <button id="logoutBtn" class="outline">Se déconnecter</button>
         </div>
       </div>
+      <p>Ajoute des rendez-vous, suis les gains, exporte en CSV. Les données restent <strong>dans le navigateur (localStorage)</strong> — parfait pour commencer sans serveur.</p>
 
-      <div class="card">
-        <div class="inner">
-          <div class="toolbar">
-            <div class="left">
-              <h2 style="margin:0">📋 Liste des RDV</h2>
-              <span id="count" class="badge">0 RDV</span>
+      <div class="grid">
+        <div class="card">
+          <div class="inner">
+            <h2>➕ Nouveau / Modifier un RDV</h2>
+            <div class="row">
+              <div>
+                <label>Date & heure</label>
+                <input id="dt" type="datetime-local" />
+              </div>
+              <div>
+                <label>Montant (€)</label>
+                <input id="amount" type="number" min="0" step="1" placeholder="0" />
+              </div>
             </div>
-            <div class="right">
-              <label for="period" class="muted">Total sur :</label>
-              <select id="period">
-                <option value="all">Tout</option>
-                <option value="day">Aujourd'hui</option>
-                <option value="week">Cette semaine</option>
-                <option value="month" selected>Ce mois</option>
-                <option value="year">Cette année</option>
-              </select>
-              <button id="exportBtn" class="outline">Exporter CSV</button>
+            <div class="row" style="margin-top:10px">
+              <div>
+                <label>Nom & Prénom</label>
+                <input id="name" type="text" placeholder="Ex: Samah K." />
+              </div>
+              <div>
+                <label>Adresse</label>
+                <input id="address" type="text" placeholder="Ex: Tizi, Lot 12" />
+              </div>
             </div>
+            <div class="row" style="margin-top:10px">
+              <div>
+                <label>Service</label>
+                <select id="service">
+                  <option>Brushing</option>
+                  <option>Coupe</option>
+                  <option>Coloration</option>
+                  <option>Soin</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div>
+                <label>Durée (min)</label>
+                <input id="duration" type="number" min="10" step="5" placeholder="30" />
+              </div>
+            </div>
+            <div class="btns">
+              <button class="primary" id="saveBtn">Enregistrer</button>
+              <button class="outline" id="resetBtn">Vider le formulaire</button>
+              <button class="danger" id="clearAllBtn">Tout effacer (projet)</button>
+            </div>
+            <input type="hidden" id="editId" />
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Client(e)</th>
-                <th>Adresse</th>
-                <th>Service</th>
-                <th>Durée</th>
-                <th>Montant</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="rows"></tbody>
-            <tfoot>
-              <tr>
-                <td class="total" colspan="3">Total</td>
-                <td class="total" id="total">0</td>
-                <td></td>
-              </tr>
-            </tfoot>
-          </table>
+        </div>
+
+        <div class="card">
+          <div class="inner">
+            <div class="toolbar">
+              <div class="left">
+                <h2 style="margin:0">📋 Liste des RDV</h2>
+                <span id="count" class="badge">0 RDV</span>
+              </div>
+              <div class="right">
+                <label for="period" class="muted">Total sur :</label>
+                <select id="period">
+                  <option value="all">Tout</option>
+                  <option value="day">Aujourd'hui</option>
+                  <option value="week">Cette semaine</option>
+                  <option value="month" selected>Ce mois</option>
+                  <option value="year">Cette année</option>
+                </select>
+                <button id="exportBtn" class="outline">Exporter CSV</button>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Client(e)</th>
+                  <th>Adresse</th>
+                  <th>Service</th>
+                  <th>Durée</th>
+                  <th>Montant</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+              <tfoot>
+                <tr>
+                  <td class="total" colspan="3">Total</td>
+                  <td class="total" id="total">0</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const key = 'appointments-v1';
+    /* ======= Auth basique (local) ======= */
+    const AUTH_KEY = 'coco-auth';
+    const VALID_USER = 'coco1234';
+    const VALID_PASS = '1234';
+
+    function isAuthed(){ return localStorage.getItem(AUTH_KEY) === 'ok'; }
+    function requireAuthUI(){
+      document.getElementById(isAuthed() ? 'app' : 'login').style.display = 'block';
+      document.getElementById(isAuthed() ? 'login' : 'app').style.display = 'none';
+    }
+    document.addEventListener('DOMContentLoaded', requireAuthUI);
+    document.getElementById('loginBtn').addEventListener('click', ()=>{
+      const u = document.getElementById('lg-user').value.trim();
+      const p = document.getElementById('lg-pass').value;
+      if(u===VALID_USER && p===VALID_PASS){
+        localStorage.setItem(AUTH_KEY,'ok');
+        requireAuthUI();
+        render();
+      }else{
+        alert('Identifiants invalides.');
+      }
+    });
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem(AUTH_KEY);
+      requireAuthUI();
+    });
+
+    /* ======= App RDV ======= */
+    const key = 'appointments-v1-coco'; // espace de stockage pour Coco
     const el = (id)=>document.getElementById(id);
 
     function load(){
@@ -146,8 +225,14 @@
     }
     function save(arr){ localStorage.setItem(key, JSON.stringify(arr)); }
 
-    function fmtMoney(n){ return new Intl.NumberFormat('fr-DZ',{style:'currency',currency:'DZD',maximumFractionDigits:0}).format(n||0) }
-    function fmtDate(s){ const d=new Date(s); return d.toLocaleString('fr-FR',{dateStyle:'medium', timeStyle:'short'}) }
+    // € euro
+    function fmtMoney(n){
+      return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0)
+    }
+    function fmtDate(s){
+      const d=new Date(s);
+      return d.toLocaleString('fr-FR',{dateStyle:'medium', timeStyle:'short'})
+    }
 
     function withinPeriod(d,period){
       const x=new Date(d); const now=new Date();
@@ -163,6 +248,7 @@
     }
 
     function render(){
+      if(!isAuthed()) return;
       const data = load().sort((a,b)=>new Date(b.dt)-new Date(a.dt));
       const tbody = el('rows');
       tbody.innerHTML='';
@@ -191,8 +277,16 @@
     }
 
     function upsert(){
-      const id = el('editId').value || crypto.randomUUID();
-      const record = { id, dt: el('dt').value, amount: Number(el('amount').value||0), name: el('name').value.trim(), address: el('address').value.trim(), service: el('service').value, duration: Number(el('duration').value||0) };
+      const id = el('editId').value || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+      const record = {
+        id,
+        dt: el('dt').value,
+        amount: Number(el('amount').value||0),
+        name: el('name').value.trim(),
+        address: el('address').value.trim(),
+        service: el('service').value,
+        duration: Number(el('duration').value||0)
+      };
       if(!record.dt){ alert('Choisis une date/heure.'); return }
       const data = load();
       const idx = data.findIndex(r=>r.id===id);
@@ -202,6 +296,7 @@
 
     function resetForm(){
       el('editId').value=''; el('dt').value=''; el('amount').value=''; el('name').value=''; el('address').value='';
+      el('duration').value='';
     }
 
     function handleTableClick(e){
@@ -221,7 +316,7 @@
     function exportCSV(){
       const data = load();
       if(!data.length){ alert('Rien à exporter.'); return }
-      const header = ['id','date','montant','nom','adresse','service','duree_min'];
+      const header = ['id','date','montant_eur','nom','adresse','service','duree_min'];
       const rows = data.map(r=>[r.id, r.dt, r.amount, r.name, r.address, r.service||'', r.duration||'' ]);
       const csv = [header, ...rows].map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
       const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
@@ -230,16 +325,18 @@
       a.href=url; a.download='rdv_export.csv'; a.click(); URL.revokeObjectURL(url);
     }
 
-    // Events
-    el('saveBtn').addEventListener('click', upsert);
-    el('resetBtn').addEventListener('click', resetForm);
-    el('clearAllBtn').addEventListener('click', ()=>{ if(confirm('Effacer toutes les données locales ?')){ localStorage.removeItem(key); render(); }});
-    el('rows').addEventListener('click', handleTableClick);
-    el('period').addEventListener('change', render);
-    el('exportBtn').addEventListener('click', exportCSV);
+    // Events (app seulement si authentifié)
+    document.getElementById('saveBtn').addEventListener('click', upsert);
+    document.getElementById('resetBtn').addEventListener('click', resetForm);
+    document.getElementById('clearAllBtn').addEventListener('click', ()=>{
+      if(confirm('Effacer toutes les données locales ?')){ localStorage.removeItem(key); render(); }
+    });
+    document.getElementById('rows').addEventListener('click', handleTableClick);
+    document.getElementById('period').addEventListener('change', render);
+    document.getElementById('exportBtn').addEventListener('click', exportCSV);
 
-    // Start
-    render();
+    // Lancer si déjà connecté
+    if(isAuthed()) render();
   </script>
 </body>
 </html>
